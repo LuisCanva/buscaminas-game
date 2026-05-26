@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💣 Buscaminas - Desafío Mental</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="app" class="app-container">
+        <!-- Pantalla de Login -->
+        <section id="loginScreen" class="screen active">
+            <div class="login-container">
+                <div class="login-header">
+                    <h1 class="title">💣 BUSCAMINAS</h1>
+                    <p class="subtitle">Desafía tu mente</p>
+                </div>
+                
+                <form id="loginForm" class="login-form">
+                    <div class="form-group">
+                        <label for="username">Usuario</label>
+                        <input 
+                            type="text" 
+                            id="username" 
+                            name="username" 
+                            placeholder="Ingresa tu usuario"
+                            required
+                        >
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="password">Contraseña</label>
+                        <input 
+                            type="password" 
+                            id="password" 
+                            name="password" 
+                            placeholder="Ingresa tu contraseña"
+                            required
+                        >
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary">
+                        Entrar al Juego
+                    </button>
+                </form>
+                
+                <div class="auth-toggle">
+                    <p id="toggleText">¿No tienes cuenta? <a href="#" id="toggleLink">Regístrate</a></p>
+                </div>
+                
+                <div id="errorMessage" class="error-message"></div>
+            </div>
+        </section>
+
+        <!-- Pantalla Principal del Juego -->
+        <section id="gameScreen" class="screen">
+            <div class="game-header">
+                <div class="header-top">
+                    <div class="user-info">
+                        <span class="user-avatar">👤</span>
+                        <span id="currentUser" class="username"></span>
+                    </div>
+                    <button id="logoutBtn" class="btn btn-logout">Salir</button>
+                </div>
+                
+                <div class="stats-container">
+                    <div class="stat">
+                        <span class="stat-label">Juegos Ganados</span>
+                        <span id="winsCount" class="stat-value">0</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-label">Racha Actual</span>
+                        <span id="streakCount" class="stat-value">0</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-label">Mejor Tiempo</span>
+                        <span id="bestTimeCount" class="stat-value">-</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="game-container">
+                <!-- Selector de Dificultad -->
+                <div id="difficultySelector" class="difficulty-selector">
+                    <h2>Elige Dificultad</h2>
+                    <div class="difficulty-grid">
+                        <button class="difficulty-btn" data-difficulty="easy">
+                            <span class="diff-icon">🌱</span>
+                            <span class="diff-name">Fácil</span>
+                            <span class="diff-info">8×8 - 10 minas</span>
+                        </button>
+                        <button class="difficulty-btn" data-difficulty="medium">
+                            <span class="diff-icon">🔥</span>
+                            <span class="diff-name">Medio</span>
+                            <span class="diff-info">12×12 - 30 minas</span>
+                        </button>
+                        <button class="difficulty-btn" data-difficulty="hard">
+                            <span class="diff-icon">💀</span>
+                            <span class="diff-name">Difícil</span>
+                            <span class="diff-info">16×16 - 99 minas</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Área del Juego -->
+                <div id="gameArea" class="game-area" style="display: none;">
+                    <div class="game-top">
+                        <div class="game-info">
+                            <div class="info-item">
+                                <span class="info-label">Minas Restantes:</span>
+                                <span id="minesRemaining" class="info-value">10</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Tiempo:</span>
+                                <span id="timerDisplay" class="info-value">0:00</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="gameBoard" class="game-board"></div>
+
+                    <div class="game-controls">
+                        <button id="resetGameBtn" class="btn btn-secondary">Nueva Partida</button>
+                        <button id="backToDifficultyBtn" class="btn btn-secondary">Cambiar Dificultad</button>
+                    </div>
+                </div>
+
+                <!-- Modal de Resultado -->
+                <div id="resultModal" class="modal">
+                    <div class="modal-content">
+                        <div id="resultHeader" class="result-header"></div>
+                        <div id="resultStats" class="result-stats"></div>
+                        <div class="modal-buttons">
+                            <button id="playAgainBtn" class="btn btn-primary">Jugar de Nuevo</button>
+                            <button id="changeDifficultyBtn" class="btn btn-secondary">Cambiar Dificultad</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script src="auth.js"></script>
+    <script src="game.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "name": "buscaminas-game",
+  "version": "1.0.0",
+  "description": "Juego de Buscaminas con autenticación y guardado de progreso",
+  "main": "index.html",
+  "scripts": {
+    "dev": "echo 'Abre index.html en tu navegador'",
+    "build": "echo 'No se requiere build para esta aplicación estática'"
+  },
+  "keywords": ["game", "minesweeper", "buscaminas"],
+  "author": "Tu Nombre",
+  "license": "MIT",
+  "type": "module"
+}
